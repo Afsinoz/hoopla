@@ -1,21 +1,15 @@
 #!/usr/bin/env python3
 
 import argparse
-import json
+
+from lib.keyword_search import search_command
+
 
 
 
 
 
 def main() -> None:
-
-    with open("data/movies.json") as f:
-        movies_dict = json.load(f)
-
-    print(movies_dict.keys())
-
-
-
     parser = argparse.ArgumentParser(description="Keyword Search CLI")
     subparsers = parser.add_subparsers(dest="command", help="Available commands")
 
@@ -27,14 +21,10 @@ def main() -> None:
     match args.command:
         case "search":
             print("Searching for:", args.query)
-            i = 1
-            for  movie in movies_dict['movies']:
-                if i == 6:
-                    break
-                if args.query in movie["title"]:
-                    print(f"{i}. {movie['title']}")
-                    i+=1
-         
+            results = search_command(args.query)
+
+            for i, res in enumerate(results):
+                print(f"{i + 1}. {res['title']}")
         
         case _:
             parser.print_help()
